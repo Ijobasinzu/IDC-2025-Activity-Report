@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IDC 2025 Year in Review | Immigrant Development Center</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <!-- Charts rendered with pure CSS - no external libraries needed -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -247,6 +247,105 @@
         .chart-container {
             position: relative;
             height: 280px;
+        }
+        /* Pure CSS Doughnut Chart */
+        .css-doughnut {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff6b35 0deg 162deg,
+                #1e3a5f 162deg 255.6deg,
+                #2d5a87 255.6deg 360deg
+            );
+            position: relative;
+            margin: 0 auto;
+        }
+        .css-doughnut::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+        .doughnut-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
+            color: #555;
+        }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .doughnut-title {
+            text-align: center;
+            font-weight: 700;
+            color: #1e3a5f;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Pure CSS Horizontal Bar Chart */
+        .css-bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 10px 0;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bar-label {
+            width: 130px;
+            text-align: right;
+            font-size: 0.85em;
+            color: #555;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+        .bar-track {
+            flex: 1;
+            background: #eef1f5;
+            border-radius: 8px;
+            height: 28px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-size: 0.8em;
+            color: white;
+            font-weight: 600;
+            transition: width 0.5s ease;
+        }
+        .bar-chart-title {
+            text-align: center;
+            font-weight: 700;
+            color: #1e3a5f;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
         }
         .quote-section {
             background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
@@ -538,8 +637,12 @@
                     </ul>
                 </div>
                 <div class="chart-box">
-                    <div class="chart-container">
-                        <canvas id="demographicsChart"></canvas>
+                    <div class="doughnut-title">Household Income Distribution</div>
+                    <div class="css-doughnut"></div>
+                    <div class="doughnut-legend">
+                        <div class="legend-item"><span class="legend-dot" style="background:#ff6b35;"></span> Under $20,000 (45%)</div>
+                        <div class="legend-item"><span class="legend-dot" style="background:#1e3a5f;"></span> $20K–$41,500 (26%)</div>
+                        <div class="legend-item"><span class="legend-dot" style="background:#2d5a87;"></span> Over $41,500 (29%)</div>
                     </div>
                 </div>
             </div>
@@ -550,8 +653,28 @@
         <div class="container">
             <div class="chart-section">
                 <div class="chart-box">
-                    <div class="chart-container">
-                        <canvas id="servicesChart"></canvas>
+                    <div class="bar-chart-title">Top Services Requested</div>
+                    <div class="css-bar-chart">
+                        <div class="bar-row">
+                            <span class="bar-label">Workforce Support</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#1e3a5f;">17</div></div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Immigration</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:94%;background:#2d5a87;">16</div></div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Business Dev</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:71%;background:#ff6b35;">12</div></div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Financial Literacy</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:47%;background:#ff9a56;">8</div></div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Other</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:59%;background:#c3cfe2;color:#1e3a5f;">10</div></div>
+                        </div>
                     </div>
                 </div>
                 <div class="chart-text">
@@ -636,60 +759,5 @@
         </div>
     </div>
 
-    <script>
-        // Demographics Pie Chart
-        new Chart(document.getElementById('demographicsChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Under $20,000', '$20,000-$41,500', 'Over $41,500'],
-                datasets: [{
-                    data: [45, 26, 29],
-                    backgroundColor: ['#ff6b35', '#1e3a5f', '#2d5a87'],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { 
-                        position: 'bottom',
-                        labels: {
-                            padding: 20,
-                            font: { size: 12 }
-                        }
-                    },
-                    title: {
-                        display: true,
-                        text: 'Household Income Distribution',
-                        font: { size: 14, weight: 'bold' },
-                        color: '#1e3a5f'
-                    }
-                }
-            }
-        });
-
-        // Services Bar Chart
-        new Chart(document.getElementById('servicesChart'), {
-            type: 'bar',
-            data: {
-                labels: ['Workforce Support', 'Immigration', 'Business Dev', 'Financial Literacy', 'Other'],
-                datasets: [{
-                    label: 'Requests',
-                    data: [17, 16, 12, 8, 10],
-                    backgroundColor: ['#1e3a5f', '#2d5a87', '#ff6b35', '#ff9a56', '#c3cfe2'],
-                    borderRadius: 8
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    title: {
-                        display: true,
-                        text: 'Top Services Requested',
-                        font: { size: 14, weight: 'bold' },
-                        color: '#1e3a5f'
-                    }
+</body>
+</html>
